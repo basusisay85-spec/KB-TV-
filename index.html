@@ -1,0 +1,765 @@
+html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OL BRIGHT COLLEGE</title>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* CSS Variables for GFG-inspired Theme & Clean Aesthetics */
+        :root {
+            --primary-green: #2f8d46;
+            --dark-green: #1e632f;
+            --light-green: #e8f5e9;
+            --accent-yellow: #ffb703;
+            --bg-light: #f8fafc;
+            --bg-white: #ffffff;
+            --text-dark: #1e293b;
+            --text-muted: #475569;
+            --border-color: #e2e8f0;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.12);
+            --radius-md: 12px;
+            --radius-lg: 16px;
+        }
+
+        /* Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header & Navigation Bar */
+        .header {
+            background-color: var(--bg-white);
+            padding: 0.9rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow-sm);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .header > a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            transition: transform 0.2s ease;
+        }
+
+        .header > a:hover {
+            transform: scale(1.02);
+        }
+
+        .header img {
+            height: 40px;
+            width: auto;
+        }
+
+        .brand-logo-name {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--primary-green);
+            letter-spacing: -0.5px;
+        }
+
+        .navbar {
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar-lists {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 1.75rem;
+        }
+
+        .navbar-lists li {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            color: var(--primary-green);
+            transition: color 0.2s ease;
+        }
+
+        .navbar-lists li i {
+            font-size: 0.95rem;
+        }
+
+        .navbar-link {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.2s ease;
+            padding: 0.4rem 0;
+            position: relative;
+        }
+
+        .navbar-lists li:hover .navbar-link,
+        .navbar-lists li:hover i {
+            color: var(--primary-green);
+        }
+
+        .navbar .icon {
+            display: none;
+            font-size: 1.5rem;
+            color: var(--text-dark);
+            text-decoration: none;
+            padding: 8px 12px;
+            border-radius: 8px;
+            transition: background 0.2s;
+        }
+
+        .navbar .icon:hover {
+            background-color: var(--light-green);
+            color: var(--primary-green);
+        }
+
+        /* Hero Section */
+        .school-img-container {
+            width: 100%;
+            padding: 1.5rem 5%;
+        }
+
+        .img-container {
+            position: relative;
+            width: 100%;
+            height: 460px;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .school-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            filter: brightness(0.75);
+            transition: transform 0.6s ease;
+        }
+
+        .img-container:hover .school-img {
+            transform: scale(1.03);
+        }
+
+        .img-container::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(15, 23, 42, 0.8) 0%, rgba(15, 23, 42, 0.2) 60%, transparent 100%);
+        }
+
+        .img-title {
+            position: absolute;
+            bottom: 2.5rem;
+            left: 2.5rem;
+            right: 2.5rem;
+            z-index: 2;
+            color: #ffffff;
+            font-size: clamp(1.75rem, 4vw, 3rem);
+            font-weight: 800;
+            line-height: 1.2;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Section Common Styling */
+        section, .main-notice-section {
+            padding: 3.5rem 5%;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            font-size: 1.85rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 1.25rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        h2::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 4px;
+            background-color: var(--primary-green);
+            border-radius: 2px;
+            margin-top: 6px;
+        }
+
+        /* Vision Section */
+        #vision {
+            background-color: var(--bg-white);
+            margin: 1.5rem 5%;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            border-left: 6px solid var(--primary-green);
+        }
+
+        #vision p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+
+        /* Notice Board & Events Grid */
+        .notice-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .notice-bord, .event-card {
+            background-color: var(--bg-white);
+            padding: 2rem;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-color);
+        }
+
+        .notice-bord ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .notice-bord li {
+            padding: 1rem;
+            background-color: var(--bg-light);
+            border-radius: var(--radius-md);
+            border-left: 4px solid var(--primary-green);
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .notice-bord li:hover {
+            transform: translateX(4px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .notice-bord li i {
+            color: var(--primary-green);
+            font-weight: 700;
+            font-style: normal;
+            display: block;
+            margin-bottom: 4px;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .new-text {
+            display: inline-block;
+            background-color: #ef4444;
+            color: white;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 999px;
+            margin-left: 6px;
+            vertical-align: middle;
+            text-transform: uppercase;
+            animation: pulseBadge 2s infinite;
+        }
+
+        @keyframes pulseBadge {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.85; transform: scale(1.06); }
+        }
+
+        /* Upcoming Events */
+        .event-details {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .event {
+            padding: 1.25rem;
+            border-radius: var(--radius-md);
+            background: linear-gradient(135deg, var(--light-green) 0%, #f8fafc 100%);
+            border: 1px solid #cce8d4;
+            transition: transform 0.2s ease;
+        }
+
+        .event:hover {
+            transform: translateY(-2px);
+        }
+
+        .event h3 {
+            color: var(--dark-green);
+            font-size: 1.15rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .event p {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            margin-bottom: 0.25rem;
+        }
+
+        /* About Us Section */
+        .about-us-container {
+            background-color: var(--bg-white);
+            padding: 2.5rem;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-color);
+        }
+
+        .about-us-container p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+
+        .subheading {
+            color: var(--primary-green);
+            font-weight: 700;
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        /* Map Section */
+        .our-school-map iframe {
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            margin-top: 0.5rem;
+            display: block;
+        }
+
+        /* Contact Form Section */
+        #contact-form .container {
+            background-color: var(--bg-white);
+            padding: 2.5rem;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-color);
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        #contact-form .contact-form-heading {
+            display: block;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        #contact-form .contact-form-heading::after {
+            margin: 8px auto 0;
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.85rem 1rem;
+            border: 1.5px solid var(--border-color);
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-green);
+            background-color: var(--bg-white);
+            box-shadow: 0 0 0 4px rgba(47, 141, 70, 0.12);
+        }
+
+        #contactForm button[type="submit"] {
+            width: 100%;
+            padding: 0.95rem 1.5rem;
+            background-color: var(--primary-green);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.1s;
+            box-shadow: 0 4px 10px rgba(47, 141, 70, 0.25);
+        }
+
+        #contactForm button[type="submit"]:hover {
+            background-color: var(--dark-green);
+        }
+
+        #contactForm button[type="submit"]:active {
+            transform: scale(0.99);
+        }
+
+        /* Custom Toast Notification (Replaces alert()) */
+        #toast-message {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background-color: var(--dark-green);
+            color: #fff;
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 500;
+            z-index: 2000;
+            transform: translateY(150%);
+            opacity: 0;
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        #toast-message.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #0f172a;
+            color: #cbd5e1;
+            text-align: center;
+            padding: 2rem 5%;
+            margin-top: 3rem;
+            font-size: 0.95rem;
+        }
+
+        /* Responsive Breakpoints */
+        @media screen and (max-width: 900px) {
+            .notice-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media screen and (max-width: 768px) {
+            .navbar-lists {
+                display: none;
+                flex-direction: column;
+                align-items: flex-start;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background-color: var(--bg-white);
+                padding: 1.25rem 5%;
+                gap: 1rem;
+                border-bottom: 1px solid var(--border-color);
+                box-shadow: var(--shadow-md);
+            }
+
+            .navbar-lists.responsive {
+                display: flex;
+            }
+
+            .navbar .icon {
+                display: block;
+            }
+
+            .img-container {
+                height: 320px;
+            }
+
+            .img-title {
+                bottom: 1.5rem;
+                left: 1.5rem;
+                right: 1.5rem;
+            }
+
+            section, .main-notice-section {
+                padding: 2.5rem 5%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <a href="#">
+            <img src="https://media.geeksforgeeks.org/gfg-gg-logo.svg" alt="OL BRIGHT COLLEGE logo">
+            <span class="brand-logo-name">
+                OL BRIGHT COLLEGE
+            </span>
+        </a>
+        <nav class="navbar">
+            <ul class="navbar-lists" id="myTopnav">
+                <li>
+                    <i class="fas fa-home"></i>
+                    <a class="navbar-link home-link" href="#">
+                        Home
+                    </a>
+                </li>
+                <li>
+                    <i class="fas fa-user"></i>
+                    <a class="navbar-link about-link" href="#about-us-section">
+                        About Us
+                    </a>
+                </li>
+                <li>
+                    <i class="fas fa-envelope"></i>
+                    <a class="navbar-link contact-link" href="#contact-form">
+                        Contact Us
+                    </a>
+                </li>
+                <li>
+                    <i class="fas fa-bullhorn"></i>
+                    <a class="navbar-link service-link" href="#notice-bord-sction">
+                        Notice Board
+                    </a>
+                </li>
+                <li>
+                    <i class="fas fa-map-marked-alt"></i>
+                    <a class="navbar-link contact-link" href="#campus-on-map">
+                        Our Campus
+                    </a>
+                </li>
+            </ul>
+            <a href="javascript:void(0);" class="icon" onclick="myFunction()" aria-label="Toggle Menu">
+                <i class="fa fa-bars"></i>
+            </a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="school-img-container">
+            <div class="img-container">
+                <img src="https://coworkingers.com/wp-content/uploads/2023/08/IMG_20210718_095744_524-min.jpg"
+                     onerror="this.src='https://placehold.co/1200x500/2f8d46/ffffff?text=Welcome+to+OL+BRIGHT+COLLEGE'"
+                     alt="OL BRIGHT COLLEGE campus" class="school-img">
+                <h1 class="img-title">
+                    Welcome to OL BRIGHT COLLEGE
+                </h1>
+            </div>
+        </div>
+
+        <section id="vision">
+            <h2 class="vision-heading">Our Vision</h2>
+            <p>At OL BRIGHT COLLEGE, we envision a learning community where every 
+                student is inspired to reach their full potential. We
+                strive to cultivate a nurturing environment that fosters
+                curiosity, creativity, and critical thinking skills.
+                Our aim is to empower students to become lifelong learners,
+                compassionate leaders, and responsible global citizens. 
+                Through innovative teaching methods, personalized support,
+                and a diverse range of opportunities
+            </p>
+        </section>
+
+        <div class="main-notice-section" id="notice-bord-sction">
+            <div class="notice-container">
+                <div class="notice-bord">
+                    <h2 class="notice-bord-heading">
+                        Campus Notice Board
+                    </h2>
+                    <div>
+                        <ul>
+                            <li>
+                                <i>April 1, 2023:</i>
+                                Inauguration ceremony for 
+                                the new academic year.
+                                <span class="new-text">New</span>
+                            </li>
+                            <li>
+                                <i>April 15, 2023:</i> 
+                                Science fair showcasing 
+                                innovative student projects. 
+                                <span class="new-text">New</span>
+                            </li>
+                            <li>
+                                <i>April 30, 2023:</i> 
+                                Cultural extravaganza featuring
+                                dance, music, and drama performances. 
+                                <span class="new-text">New</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Events Section -->
+                <div class="event-card">
+                    <h2 class="event-heading">Upcoming Events</h2>
+                    <div class="event-details">
+                        <div class="event">
+                            <h3>Event Name 1</h3>
+                            <p>Date: April 15, 2024</p>
+                            <p>Time: 9:00 AM - 12:00 PM</p>
+                            <p>Location: School Auditorium</p>
+                            <p>
+                                <strong>Description:</strong> 
+                                Quiz competition.
+                            </p>
+                        </div>
+                        <div class="event">
+                            <h3>Event Name 2</h3>
+                            <p>Date: April 20, 2024</p>
+                            <p>Time: 2:00 PM - 5:00 PM</p>
+                            <p>Location: Sports Ground</p>
+                            <p>
+                                <strong>Description:</strong> 
+                                Cricket tournament.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <section id="about-us-section">
+            <div class="about-us-container">
+                <h2 class="aboutus-heading">About Us</h2>
+                <p>
+                    <strong class="subheading"> 
+                        Institution Profile and Brand: 
+                    </strong>
+                    OL BRIGHT COLLEGE, located in Sabian, Dire Dawa, is a leading 
+                    higher education institution offering accredited health sciences, 
+                    technology, and professional diploma and degree programs. 
+                    With a strong emphasis on academic excellence, practical skills, 
+                    and community service, we are committed to preparing competent 
+                    graduates for successful careers across Ethiopia and beyond.
+                </p>
+            </div>
+        </section>
+
+        <section class="our-school-map" id="campus-on-map">
+            <h2 class="location-heading">
+                Find Our Location On Map - Sabian, Dire Dawa
+            </h2>
+            <iframe src="https://maps.google.com/maps?q=Sabian,+Dire+Dawa,+Ethiopia&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                    width="100%" height="450" 
+                    style="border:0;"
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+        </section>
+
+        <section id="contact-form">
+            <h2 class="contact-form-heading">
+                Contact Us Form
+            </h2>
+            <div class="container">
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="fullName">
+                            Full Name
+                        </label>
+                        <input type="text" id="fullName" name="fullName" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="you@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone</label>
+                        <input type="text" id="phone" name="phone" placeholder="+1 (555) 000-0000" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" placeholder="Write your message here..." required></textarea>
+                    </div>
+                    <button type="submit">Submit</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Custom Toast Feedback Box -->
+    <div id="toast-message" role="alert">
+        <i class="fas fa-check-circle"></i>
+        <span id="toast-text">Message sent successfully!</span>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 OL BRIGHT COLLEGE. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Toggle mobile navigation drawer
+        function myFunction() {
+            const navList = document.getElementById("myTopnav");
+            navList.classList.toggle("responsive");
+        }
+
+        // Close mobile menu when a nav link is clicked
+        document.querySelectorAll('.navbar-link').forEach(link => {
+            link.addEventListener('click', () => {
+                const navList = document.getElementById("myTopnav");
+                if (navList.classList.contains("responsive")) {
+                    navList.classList.remove("responsive");
+                }
+            });
+        });
+
+        // Show custom toast notification
+        function showToast(message) {
+            const toast = document.getElementById("toast-message");
+            const toastText = document.getElementById("toast-text");
+            toastText.textContent = message;
+            toast.classList.add("show");
+
+            setTimeout(() => {
+                toast.classList.remove("show");
+            }, 4000);
+        }
+
+        // Handle contact form submission cleanly without page reload
+        document.getElementById("contactForm").addEventListener("submit", function (event) {
+            event.preventDefault();
+            const fullName = document.getElementById("fullName").value.trim();
+            showToast(`Thank you, ${fullName}! Your message has been received.`);
+            this.reset();
+        });
+    </script>
+
+</body>
+
+</html>
